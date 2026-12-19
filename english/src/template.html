@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>TOY RUSH</title>
+<style>/*STYLE*/</style>
+<div id="stage"></div><canvas id="wind"></canvas><div id="aim" hidden><b></b></div>
+<main id="ui">
+<div id="splash">TOY RUSH <em>Building the track…</em></div>
+<div id="toolbar" hidden><button id="help" title="How to Play" aria-label="How to Play">?  How to Play</button><button id="sound" aria-controls="mixer" aria-expanded="false">♫  Sound</button><button id="fs" aria-label="Fullscreen">⛶</button></div>
+<aside id="mixer" aria-label="Music & sound" hidden>
+  <header><b id="songStatus">Now playing</b><button id="closeMixer" aria-label="Close sound settings">×</button></header>
+  <strong id="songTitle"></strong>
+  <span class="credit">Music by Patrick de Arteaga</span>
+  <label for="musicLevel">Music <output id="level"></output></label>
+  <input id="musicLevel" type="range" min="0" max="100" value="60">
+  <button id="muteAll"></button>
+  <details><summary>Music credits</summary><ul id="credits"></ul>
+    <small class="credit">CC BY · patrickdearteaga.com/en/licensing/<br>patrickdearteaga.com/en/arcade-music/</small>
+    <small>Tracks loop with fades and volume adjustments. Toy Room and Orbit 9 also use a softer treble mix and a different starting point.</small>
+  </details>
+</aside>
+<section id="home" hidden>
+  <div class="titleShade"></div>
+  <h1 class="wordmark"><span>TOY<span class="check"></span></span> <b>RUSH</b></h1>
+  <div class="entry">
+    <button class="start" id="enterGarage">PLAY <i>»</i></button>
+    <small>Press <kbd>Enter</kbd> to race</small>
+  </div>
+</section>
+<section id="garage" hidden>
+<button class="return" id="toHome">‹  Home</button>
+<div class="garageTitle">01 <i>/</i> <span>CHOOSE YOUR CAR</span></div>
+<div id="file">
+  <div id="series"></div><div id="model"></div>
+  <div id="stats"></div>
+  <div id="skill"><span>Q</span><div><b id="skillname"></b><small id="skilldesc"></small></div></div>
+</div>
+<div id="drag" aria-label="Drag to rotate the car"></div><div id="spinTip">↔  Drag to rotate</div>
+<div id="dock">
+  <div id="cards"></div>
+  <button id="next" class="start">TRACKS <i>»</i></button>
+</div>
+<div class="keys"><b>1 – 6</b> Pick car   <b>A / D</b> Switch   <b>Enter</b> Next</div>
+</section>
+<section id="tracks" hidden>
+  <div class="trackShade"></div>
+  <button class="return" id="toGarage">‹  Garage</button>
+  <div class="garageTitle">02 <i>/</i> <span>CHOOSE A TRACK</span></div>
+  <div id="routePanel">
+    <div id="routes"></div>
+    <button id="difficulty">Casual  ⇄</button>
+  </div>
+  <div id="raceLaunch">
+    <div id="lineup"></div>
+    <button class="start" id="start">RACE <i>»</i></button>
+  </div>
+  <div class="keys"><b>W / S</b> Select track   <b>Enter</b> Race</div>
+</section>
+<section id="hud" hidden>
+<div class="pos"><b id="pos"></b><small> / 4</small><strong id="lap"></strong></div>
+<div class="name" id="tag1" hidden></div><div class="name" id="tag2" hidden></div><div class="name" id="tag3" hidden></div><div id="rank"></div><div id="ammo"></div><div id="alert"></div><div id="timer"></div><div id="rearLabel" hidden>Hold <kbd>SPACE</kbd> · Rear View</div><div id="progress"><i id="pin0"></i><i id="pin1"></i><i id="pin2"></i><i id="pin3"></i><b></b></div><div id="notice"></div>
+<div id="meter"><b id="speed"></b><small>TOY KM/H</small><div class="bar"><div id="fill"></div></div></div>
+<div id="powers"><div class="slot" id="ult"></div><div class="slot" id="item"></div></div>
+<div id="buff"></div><div id="count"></div>
+</section>
+<div id="modal" hidden><article><h2 id="title"></h2><div id="desc"></div><footer><button id="back">Garage</button><button class="start" id="resume">Resume</button></footer></article></div>
+</main>
+<script>/*THREE*/</script><script>/*MODELS*/</script>
+<script>'use strict';
+/*GAME*/
+</script></html>

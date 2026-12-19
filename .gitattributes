@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.blend binary
+*.fbx binary
+*.ogg binary
+*.png binary
+media/coupe.js -text -diff
+vendor/three.min.js -text -diff
+server/ws/** -text

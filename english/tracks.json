@@ -1,0 +1,36 @@
+[
+  {
+    "file": "Home.ogg",
+    "title": "Chiptronical",
+    "where": "Home",
+    "db": -8.7
+  },
+  {
+    "file": "Garage.ogg",
+    "title": "Humble Match",
+    "where": "Garage & Tracks",
+    "db": -11.2
+  },
+  {
+    "file": "ToyRoom.ogg",
+    "title": "Arex's Beat",
+    "where": "Toy Room",
+    "db": -11.2,
+    "offset": 9.796,
+    "shelf": -6
+  },
+  {
+    "file": "SugarRun.ogg",
+    "title": "Markalo goes to the disco",
+    "where": "Sugar Run",
+    "db": -8.3
+  },
+  {
+    "file": "Orbit9.ogg",
+    "title": "Interstellar Odyssey",
+    "where": "Orbit 9",
+    "db": -13,
+    "offset": 16,
+    "shelf": -6.5
+  }
+]

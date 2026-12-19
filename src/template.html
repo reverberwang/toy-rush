@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>TOY RUSH</title>
+<style>/*STYLE*/</style>
+<div id="stage"></div><canvas id="wind"></canvas><div id="aim" hidden><b></b></div>
+<main id="ui">
+<div id="splash">TOY RUSH <em>正在搭积木…</em></div>
+<div id="toolbar" hidden><button id="help">?　玩法</button><button id="sound" aria-controls="mixer" aria-expanded="false">♫　声音</button><button id="fs">⛶</button></div>
+<aside id="mixer" aria-label="音乐与声音" hidden>
+  <header><b id="songStatus">正在播放</b><button id="closeMixer" aria-label="关闭声音设置">×</button></header>
+  <strong id="songTitle"></strong>
+  <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener noreferrer">Patrick de Arteaga ↗</a>
+  <label for="musicLevel">背景音乐 <output id="level"></output></label>
+  <input id="musicLevel" type="range" min="0" max="100" value="60">
+  <button id="muteAll"></button>
+  <details><summary>曲目与授权</summary><ul id="credits"></ul>
+    <a href="https://patrickdearteaga.com/en/arcade-music/" target="_blank" rel="noopener noreferrer">原曲库 ↗</a> · <a href="https://patrickdearteaga.com/en/licensing/" target="_blank" rel="noopener noreferrer">CC BY 署名授权 ↗</a>
+    <small>原曲循环播放，带音量和淡入淡出处理。极速环线、星际跃迁另有高频衰减和起播位置调整。</small>
+  </details>
+</aside>
+<section id="home" hidden>
+  <div class="titleShade"></div>
+  <h1 class="wordmark"><span>TOY<span class="check"></span></span> <b>RUSH</b></h1>
+  <div class="entry">
+    <button class="start" id="enterGarage">开始游戏 <i>»</i></button>
+    <button id="enterLan">局域网联机 <i>2–4P</i></button>
+  </div>
+</section>
+<section id="network" hidden>
+  <div class="lanPanel" id="joinPanel">
+    <div class="lanHead"><strong>局域网联机</strong><em>LAN PARTY</em><button id="closeLan" aria-label="关闭">×</button></div>
+    <form id="joinRoom">
+      <label>车手昵称<input id="driver" maxlength="8" placeholder="留空自动分配" autocomplete="off"></label>
+      <label>房间号<span class="codeRow"><input id="code" inputmode="numeric" maxlength="8" placeholder="4 至 8 位数字" autocomplete="off"><button id="randomCode" type="button">随机</button></span></label>
+      <div id="netTip" role="status"></div>
+      <button class="start" id="joinLan" disabled>创建 / 加入房间 <i>»</i></button>
+    </form>
+    <div id="localGuide" hidden>在一台电脑上双击游戏目录的 <b>StartLAN.cmd</b>，再把大厅里的网址发给同一局域网的朋友。<a href="http://127.0.0.1:8790/#lan">本机已启动？进入大厅 »</a></div>
+  </div>
+  <div class="lanPanel" id="lobby" hidden>
+    <div class="lanHead"><strong id="roomCode"></strong><button id="invite">复制邀请</button><span id="address"></span><button id="leaveLan">退出房间</button></div>
+    <div class="lanGrid">
+      <div class="team"><div class="lanSub" id="seatCount"></div><div id="seats"></div></div>
+      <div><div class="lanSub">选择座驾 <span id="ability"></span></div><div id="lanCars"></div>
+      <div class="lanSub">选择赛道 <span id="mapLabel">由房主决定</span></div><div id="lanMaps"></div></div>
+    </div>
+    <div class="lanFoot"><button id="lanMode"></button><div id="roomInfo"></div><button class="start" id="lanStart">开始比赛 <i>»</i></button></div>
+  </div>
+  <div class="lanPanel" id="results" hidden>
+    <div class="lanHead"><strong id="verdict"></strong><em>RESULTS</em></div>
+    <div id="scores"></div><button class="start" id="returnLan">返回房间 <i>»</i></button>
+  </div>
+</section>
+<section id="garage" hidden>
+<button class="return" id="toHome">‹　主页面</button>
+<div class="garageTitle">选择座驾 <i>/</i> <span>GARAGE</span></div>
+<div id="file">
+  <div id="series"></div><div id="model"></div>
+  <div id="stats"></div>
+  <div id="skill"><span>Q</span><div><b id="skillname"></b><small id="skilldesc"></small></div></div>
+</div>
+<div id="drag" aria-label="拖动旋转赛车"></div><div id="spinTip">↔　拖动车身旋转</div>
+<div id="dock">
+  <div id="cards"></div>
+  <button id="next" class="start">选择赛道 <i>»</i></button>
+</div>
+<div class="keys"><b>1 – 6</b> 选车　　 <b>A / D</b> 切换　　 <b>Enter</b> 下一步</div>
+</section>
+<section id="tracks" hidden>
+  <div class="trackShade"></div>
+  <button class="return" id="toGarage">‹　返回选车</button>
+  <div class="garageTitle">选择赛道 <i>/</i> <span>TRACKS</span></div>
+  <div id="routePanel">
+    <div id="routes"></div>
+    <button id="difficulty">欢乐模式　⇄</button>
+  </div>
+  <div id="raceLaunch">
+    <div id="lineup"></div>
+    <button class="start" id="start">开始比赛 <i>»</i></button>
+  </div>
+  <div class="keys"><b>W / S</b> 选赛道　　 <b>Enter</b> 开赛</div>
+</section>
+<section id="hud" hidden>
+<div class="pos"><b id="pos"></b><small> / 4</small><strong id="lap"></strong></div>
+<div class="name" id="tag1" hidden></div><div class="name" id="tag2" hidden></div><div class="name" id="tag3" hidden></div><div id="rank"></div><div id="ammo"></div><div id="alert"></div><div id="timer"></div><div id="rearLabel" hidden>后视</div><div id="progress"><i id="pin0"></i><i id="pin1"></i><i id="pin2"></i><i id="pin3"></i><b></b></div><div id="notice"></div>
+<div id="meter"><b id="speed"></b><small>玩具时速</small><div class="bar"><div id="fill"></div></div></div>
+<div id="powers"><div class="slot" id="ult"></div><div class="slot" id="item"></div></div>
+<div id="netStatus" hidden></div><div id="buff"></div><div id="count"></div>
+</section>
+<div id="modal" hidden><article><h2 id="title"></h2><div id="desc"></div><footer><button id="back">返回车库</button><button class="start" id="resume">继续</button></footer></article></div>
+</main>
+<script>/*THREE*/</script><script>/*MODELS*/</script>
+<script>'use strict';
+/*GAME*/
+</script></html>

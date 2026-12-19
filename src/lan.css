@@ -1,0 +1,59 @@
+.entry{top:519em;left:113em}
+#enterLan{width:100%;margin: .85em 0 0 -.38em;padding:.5em .62em;border:.14em solid #fff;border-radius:.65em;background:#ffdd32;font-size:29em;font-weight:1000;color:#142442;box-shadow:0 .2em #142442,inset 0 -.16em #f6a40b;transform:skew(-6deg)}
+#enterLan:hover{transform:skew(-6deg) translateY(-.1em);background:#ffec72}
+#enterLan i{font:bold .59em Arial;margin-left:.4em;padding:.22em .45em;border-radius:.4em;background:#142442;color:white;vertical-align:middle}
+#network{position:absolute;inset:-40vmax;display:grid;place-items:center;background:#091b39c9;pointer-events:auto;z-index:9}
+.lanPanel{width:630em;border-radius:32em;border:6em solid #142442;background:#fff8e5;box-shadow:0 10em #142442,0 22em 36em #08183660;overflow:hidden;animation:arrive .18s ease-out}
+.lanHead{height:92em;padding:0 34em;background:repeating-linear-gradient(-60deg,#122849 0 18em,#152d52 18em 36em);color:white;display:flex;align-items:center;gap:20em;border-bottom:6em solid #ffc833}
+.lanHead strong{font-size:38em;letter-spacing:.04em;font-style:italic;color:#ffdf28;text-shadow:0 .07em #be3a17}
+.lanHead em{font-size:21em;letter-spacing:.06em}
+#closeLan{margin-left:auto;font-size:40em}
+#joinRoom{padding:30em 44em 40em}
+#joinRoom label{display:block;font-size:22em;margin-bottom:.9em}
+#joinRoom input{display:block;width:100%;border:.12em solid #23395d;background:white;border-radius:.5em;font:900 1.14em Arial,"Microsoft YaHei";padding:.56em .7em;color:#142442;margin-top:.3em;user-select:text;min-width:0}
+#code{letter-spacing:.08em}
+.codeRow,.lanFoot,.lanSub,.seat,.score{display:flex;align-items:center}
+.codeRow{gap:.45em;align-items:end}
+#randomCode,#lanMode,#invite,#leaveLan{white-space:nowrap;font-size:20em;color:white;border-radius:.65em;padding:.6em 1em;background:#1e4678;box-shadow:0 .17em #10203d}
+#randomCode{font-size:.98em;padding:.76em 1.1em;margin-bottom:.12em}
+#netTip,#roomInfo{font-size:19em;text-align:center;color:#3a5876;line-height:1.5;user-select:text}
+#netTip{min-height:3.3em;margin-bottom:.7em}
+#netTip.error{color:#b82124}
+.lanPanel .start{font-size:27em;padding:.55em 1.4em}
+#joinLan,#returnLan{display:block;margin:auto}
+#network button:disabled{cursor:default;transform:none}
+.lanPanel .start:disabled{background:#708297;text-shadow:none;box-shadow:0 .15em #142442}
+#localGuide{font-size:24em;line-height:1.7;padding:1.5em}
+#localGuide a{display:block;color:#0659a2;margin-top:1em}
+#lobby{width:1130em}
+#invite{background:#03a7a7}
+#address{font-size:21em;user-select:all}
+#leaveLan{margin-left:auto;border:.1em solid #fff}
+.lanGrid{display:grid;grid-template-columns:392em 1fr;gap:35em;padding:26em 35em 20em}
+.lanSub{font-size:25em;justify-content:space-between;line-height:1.55;margin-bottom:.44em}
+.lanSub span{font-size:.68em;color:#445c79}
+#seats{display:grid;gap:12em}
+.seat{height:90em;background:#fff;border-radius:18em;border:3em solid #193055;gap:13em;padding:0 12em;box-shadow:0 4em #132845}
+.seat.self{background:#fff1a0}
+.seat.bot{background:#e2eaec;border-color:#8291a1;box-shadow:0 4em #a0abb8}
+.seat img{width:103em;height:72em;object-fit:contain}
+.seat b,.seat small{display:block;font-size:21em;max-width:8.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat small{font-size:15em;color:#50657c;margin-top:.18em}
+.seat em{margin-left:auto;font:900 16em Arial,"Microsoft YaHei";padding:.35em .5em;border-radius:.55em;background:#162e53;color:white}
+.seat.bot em{background:#5e7489}
+#lanCars,#lanMaps{display:grid;grid-template-columns:repeat(3,1fr);gap:13em}
+#lanCars{margin-bottom:23em}
+#lanCars button,#lanMaps button{height:129em;background:white;position:relative;border:3em solid #142442;border-radius:17em;box-shadow:0 4em #142442;overflow:hidden}
+#lanCars img{display:block;width:100%;height:92em;object-fit:contain}
+#lanCars b{font:1000 italic 19em Arial}
+#lanCars button:disabled{background:#d2dce4}
+#lanCars button:disabled img{filter:grayscale(1);opacity:.52}
+#lanCars button[aria-pressed=true],#lanMaps button[aria-pressed=true]{background:#ffdf2e;color:#142442}
+#lanCars button[aria-pressed=true]:after{content:"✓";font-size:20em;position:absolute;right:.38em;top:.27em;color:#142442}
+#lanMaps button{height:3em;font-size:21em;border-width:.14em;border-radius:.74em;box-shadow:0 .18em #142442;color:white;background:#23538c}
+.lanFoot{justify-content:space-between;border-top:3em dashed #d7cfae;margin:0 35em;padding:23em 0 31em}
+#scores{padding:18em 35em}
+.score{font-size:20em;padding:.95em .2em;gap:1em;border-bottom:.1em dashed #dbd5b4}
+.score b{margin-left:auto}
+#results{padding-bottom:35em}
+#netStatus{position:absolute;top:34%;left:50%;transform:translateX(-50%);font-size:24em;background:#142442ed;border:.15em solid white;border-radius:.8em;color:#ffdf28;padding:.6em 1em;white-space:nowrap}
